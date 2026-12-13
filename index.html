@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Владислав — Сайты и ИИ-боты для бизнеса за 1–2 дня</title>
+  <meta name="description" content="Создание быстрых сайтов-лендингов с калькулятором и записью в WhatsApp от 5 000 ₽, а также ИИ-администраторов 24/7 для локального бизнеса." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121218;
+      --surface-2: #181822;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(229, 169, 60, 0.45);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #e5a93c;
+      --accent-hover: #f3bd57;
+      --accent-soft: rgba(229, 169, 60, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 80% 0%, rgba(229, 169, 60, 0.08), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand { font-family: 'Montserrat', sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.08rem; letter-spacing: 0.03em; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #a66f14);
+      color: #09090b; display: grid; place-items: center; font-weight: 900;
+    }
+    nav { display: flex; gap: 26px; }
+    nav a { font-size: 0.92rem; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 0.94rem;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.2s; white-space: nowrap;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #d39222);
+      color: #09090b; box-shadow: 0 8px 24px rgba(229, 169, 60, 0.25);
+    }
+    .btn-primary:hover { background: linear-gradient(135deg, var(--accent-hover), var(--accent)); transform: translateY(-1px); }
+    .btn-outline { background: rgba(255, 255, 255, 0.04); border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--border-accent); background: var(--accent-soft); }
+    .btn-sm { padding: 10px 18px; font-size: 0.88rem; border-radius: 10px; }
+
+    .hero { padding: 144px 0 84px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid var(--border-accent);
+      color: var(--accent); font-size: 0.84rem; font-weight: 600; margin-bottom: 22px;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.5rem); line-height: 1.1; font-weight: 900; max-width: 780px; margin-bottom: 20px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.08rem; color: #d4d4d8; max-width: 620px; margin-bottom: 32px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 220px)); gap: 20px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .metric-val { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 800; }
+    .metric-lbl { font-size: 0.85rem; color: var(--muted); }
+
+    section { padding: 76px 0; }
+    .section-tag { color: var(--accent); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; display: block; }
+    h2 { font-size: clamp(1.65rem, 3.2vw, 2.35rem); font-weight: 800; margin-bottom: 12px; }
+    .section-sub { color: var(--muted); max-width: 560px; margin-bottom: 38px; }
+
+    .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .work-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.22s, border-color 0.22s;
+    }
+    .work-card:hover { transform: translateY(-4px); border-color: var(--border-accent); }
+    .work-thumb {
+      height: 185px; background-size: cover; background-position: center; position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+    .work-pill {
+      position: absolute; top: 14px; left: 14px;
+      padding: 5px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+      background: rgba(9, 9, 11, 0.82); color: #fff; border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .work-body { padding: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .work-body h3 { font-size: 1.12rem; }
+    .work-body p { font-size: 0.9rem; color: var(--muted); flex: 1; }
+    .work-actions { padding: 0 22px 22px; }
+
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
+    }
+    .price-card.featured { border-color: var(--border-accent); background: linear-gradient(155deg, #17161e, #121218); }
+    .price-tag { font-family: 'Montserrat', sans-serif; font-size: 1.8rem; font-weight: 900; color: var(--accent); margin: 8px 0 12px; }
+    .price-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 0.9rem; color: #d4d4d8; }
+    .price-list li::before { content: '✓ '; color: var(--accent); font-weight: 700; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .step-num { font-family: 'Montserrat', sans-serif; font-size: 1.85rem; font-weight: 900; color: rgba(229, 169, 60, 0.38); margin-bottom: 10px; }
+    .step-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    .contact-box {
+      background: linear-gradient(135deg, #171722, #101016);
+      border: 1px solid var(--border-accent); border-radius: 22px; padding: 40px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 32px; align-items: center;
+    }
+    .contact-actions { display: flex; flex-direction: column; gap: 12px; }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0; color: var(--muted); font-size: 0.86rem; }
+    .footer-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 920px) {
+      nav { display: none; }
+      .works-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-box { grid-template-columns: 1fr; padding: 28px; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding: 112px 0 56px; }
+      .hero-metrics, .steps-grid { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark">В</span>
+        <span>Владислав · Web &amp; AI</span>
+      </a>
+      <nav>
+        <a href="#works">Примеры сайтов</a>
+        <a href="#services">Услуги и цены</a>
+        <a href="#process">Как работаю</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="https://wa.me/79887384293?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B8%D0%BB%D0%B8%20%D0%B1%D0%BE%D1%82%D0%B0%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" class="btn btn-primary btn-sm">Написать в WhatsApp</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badge"><span class="badge-dot"></span> Сайты и автоматизация для локального бизнеса</div>
+      <h1>Делаю продающие <span>сайты и ИИ-ботов</span> за 1–2 дня</h1>
+      <p>Современные лендинги с онлайн-калькулятором и записью в WhatsApp без ежемесячных платежей за конструкторы, а также ИИ-администраторы, которые отвечают клиентам 24/7.</p>
+      <div class="hero-cta">
+        <a href="#works" class="btn btn-primary">Смотреть живые примеры</a>
+        <a href="https://wa.me/79887384293?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B3%D0%BE%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" class="btn btn-outline">Обсудить проект в WhatsApp</a>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <div class="metric-val">1–2 дня</div>
+          <div class="metric-lbl">срок запуска сайта под ключ</div>
+        </div>
+        <div>
+          <div class="metric-val">0 ₽/мес</div>
+          <div class="metric-lbl">за хостинг (не Тильда)</div>
+        </div>
+        <div>
+          <div class="metric-val">Демо вперёд</div>
+          <div class="metric-lbl">сначала видите результат</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="container">
+      <span class="section-tag">Портфолио</span>
+      <h2>Живые примеры сайтов</h2>
+      <p class="section-sub">Каждый сайт можно открыть прямо сейчас, покликать калькулятор стоимости и проверить, как он смотрится с телефона.</p>
+
+      <div class="works-grid">
+        <div class="work-card">
+          <div class="work-thumb" style="background-image: url('./detailing/hero.jpg');">
+            <span class="work-pill">Детейлинг-студия</span>
+          </div>
+          <div class="work-body">
+            <h3>Премиум-лендинг для детейлинга</h3>
+            <p>Тёмный дизайн, интерактивный калькулятор по классу авто и услугам, модальная форма и мгновенная отправка расчёта мастеру в WhatsApp.</p>
+          </div>
+          <div class="work-actions">
+            <a href="./detailing/" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Открыть живой сайт →</a>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb" style="background-image: url('./autoservice/hero.jpg');">
+            <span class="work-pill">Автосервис / СТО</span>
+          </div>
+          <div class="work-body">
+            <h3>Лендинг для автосервиса и СТО</h3>
+            <p>Расчёт стоимости ТО, диагностики, подвески и ГРМ за 30 секунд, блоки доверия, FAQ и быстрая запись на подъёмник.</p>
+          </div>
+          <div class="work-actions">
+            <a href="./autoservice/" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Открыть живой сайт →</a>
+          </div>
+        </div>
+
+        <div class="work-card">
+          <div class="work-thumb" style="background-image: url('./cleaning/hero.jpg');">
+            <span class="work-pill">Химчистка и клининг</span>
+          </div>
+          <div class="work-body">
+            <h3>Светлый сайт для химчистки и клининга</h3>
+            <p>Свежий чистый дизайн, калькулятор объёма и услуг, упор на оценку по фото в WhatsApp и оплату после приёмки результата.</p>
+          </div>
+          <div class="work-actions">
+            <a href="./cleaning/" target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Открыть живой сайт →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <span class="section-tag">Услуги</span>
+      <h2>Что я могу сделать для вашего бизнеса</h2>
+      <p class="section-sub">Понятные фиксированные цены без скрытых доплат. Выдаю чек самозанятого при необходимости.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card featured">
+          <div>
+            <h3>Сайт-лендинг под ключ</h3>
+            <div class="price-tag">от 5 000 ₽</div>
+            <ul class="price-list">
+              <li>Индивидуальная адаптация под ваш прайс, фото и контакты</li>
+              <li>Интерактивный калькулятор стоимости</li>
+              <li>Запись в WhatsApp / Telegram / звонок</li>
+              <li>Идеальная работа на смартфонах</li>
+              <li>Подключение вашего домена .ru и бесплатный хостинг</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/79887384293?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D1%81%D0%B0%D0%B9%D1%82-%D0%BB%D0%B5%D0%BD%D0%B4%D0%B8%D0%BD%D0%B3%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87." target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">Заказать сайт</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>ИИ-администратор 24/7</h3>
+            <div class="price-tag">от 15 000 ₽</div>
+            <ul class="price-list">
+              <li>Отвечает клиентам в WhatsApp или Telegram за 5 секунд</li>
+              <li>Знает ваш прайс, график, адрес и частые вопросы</li>
+              <li>Квалифицирует клиента и считает стоимость</li>
+              <li>Передаёт готового к записи клиента вам в Telegram</li>
+              <li>Работает круглосуточно на выделенном сервере</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/79887384293?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%98%D0%98-%D0%B0%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%82%D0%BE%D1%80%2024%2F7." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Узнать подробнее</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>Telegram-бот под ключ</h3>
+            <div class="price-tag">от 10 000 ₽</div>
+            <ul class="price-list">
+              <li>Удобное кнопочное меню и каталог услуг</li>
+              <li>Пошаговый калькулятор стоимости</li>
+              <li>Сбор заявок и мгновенные уведомления владельцу</li>
+              <li>Отлично подходит для рекламы и Telegram-каналов</li>
+              <li>Полная настройка и запуск на сервере</li>
+            </ul>
+          </div>
+          <a href="https://wa.me/79887384293?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20Telegram-%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D0%B1%D0%B8%D0%B7%D0%BD%D0%B5%D1%81%D0%B0." target="_blank" rel="noopener" class="btn btn-outline" style="width: 100%;">Обсудить бота</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top: 20px;">
+    <div class="container">
+      <span class="section-tag">Процесс</span>
+      <h2>Как мы работаем</h2>
+      <div class="steps-grid" style="margin-top: 28px;">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Черновик вперёд</h3>
+          <p>Сначала показываю живое демо под вашу нишу — вы видите результат ещё до оплаты.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Сбор материалов</h3>
+          <p>Присылаете прайс, фото работ, адрес и контакты — никаких сложных брифов на 10 страниц.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Запуск за 1–2 дня</h3>
+          <p>Адаптирую сайт, настраиваю калькулятор, подключаю ваш домен `.ru` и проверяю с телефона.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Приёмка и оплата</h3>
+          <p>Проверяете готовый сайт, вносим финальные штрихи — и только после этого закрываем оплату.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <span class="section-tag">Связаться со мной</span>
+          <h2>Нужен сайт или бот для вашего бизнеса?</h2>
+          <p style="color: var(--muted); margin-top: 10px;">Напишите в WhatsApp — расскажите в двух словах о вашем бизнесе, и я предложу лучший вариант и сроки.</p>
+          <p style="margin-top: 18px; font-weight: 700; font-size: 1.12rem;"><a href="tel:+79887384293">+7 (988) 738-42-93</a> · Владислав</p>
+        </div>
+        <div class="contact-actions">
+          <a href="https://wa.me/79887384293?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D1%81%D0%BB%D0%B0%D0%B2!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82." target="_blank" rel="noopener" class="btn btn-primary">Написать в WhatsApp</a>
+          <a href="tel:+79887384293" class="btn btn-outline">Позвонить</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>© <span id="year"></span> Владислав · Разработка сайтов и ИИ-ботов</div>
+      <div>Работаю по всей России</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
