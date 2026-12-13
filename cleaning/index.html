@@ -190,6 +190,36 @@
     .field input { width: 100%; padding: 13px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.95rem; outline: none; }
     .field input:focus { border-color: var(--accent); background: #fff; }
 
+    .demo-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 180;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      color: #f8fafc;
+      font-size: 0.84rem;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(10px);
+      max-width: calc(100vw - 24px);
+    }
+    .demo-bar strong { color: #38bdf8; }
+    .demo-bar button {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 1.15rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
     @media (max-width: 960px) {
       nav { display: none; }
       .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -399,9 +429,14 @@
   <footer>
     <div class="container footer-wrap">
       <div>© <span id="year"></span> <span data-bind="name">Химчистка Мебели</span> · <span data-bind="city">Казань</span></div>
-      <div>Все права защищены</div>
+      <div>Демо-версия (черновик для ознакомления, не является официальным сайтом)</div>
     </div>
   </footer>
+
+  <div class="demo-bar" id="demoBar">
+    <span><strong>Демо-версия сайта</strong> · Черновик для ознакомления (не официальный сайт, цены для примера)</span>
+    <button onclick="document.getElementById('demoBar').remove()" aria-label="Закрыть">&times;</button>
+  </div>
 
   <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target === this) closeModal()">
     <div class="modal">
