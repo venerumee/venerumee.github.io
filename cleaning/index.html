@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Химчистка Мебели — Химчистка и клининг в г. Казань</title>
+  <meta name="description" content="Выездная химчистка диванов, матрасов, ковров и профессиональный клининг квартир. Безопасная гипоаллергенная химия, выезд в день обращения." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #e2e8f0;
+      --border-accent: rgba(14, 165, 233, 0.45);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(14, 165, 233, 0.1);
+      --radius: 16px;
+      --shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .brand { font-family: 'Montserrat', sans-serif; letter-spacing: -0.02em; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 74px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.12rem; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 0.95rem;
+    }
+    nav { display: flex; gap: 28px; }
+    nav a { font-size: 0.92rem; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .header-phone { font-weight: 600; font-size: 0.95rem; white-space: nowrap; transition: color 0.2s; }
+    .header-phone:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 12px; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; border: 1px solid transparent;
+      transition: transform 0.18s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, var(--accent));
+      color: #fff; box-shadow: 0 8px 24px rgba(2, 132, 199, 0.25);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.35); transform: translateY(-1px);
+    }
+    .btn-outline { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--border-accent); background: var(--accent-soft); color: var(--accent-hover); }
+    .btn-sm { padding: 10px 18px; font-size: 0.88rem; border-radius: 10px; }
+
+    .hero {
+      position: relative; min-height: 90vh; display: flex; align-items: center;
+      padding: 120px 0 80px; background-color: #f1f5f9;
+      background-image:
+        linear-gradient(95deg, rgba(248, 250, 252, 0.97) 0%, rgba(248, 250, 252, 0.88) 46%, rgba(248, 250, 252, 0.25) 100%),
+        linear-gradient(180deg, rgba(248, 250, 252, 0.25) 0%, rgba(248, 250, 252, 0) 40%, rgba(248, 250, 252, 1) 100%),
+        url('./hero.jpg');
+      background-size: cover; background-position: center right;
+    }
+    .hero-content { max-width: 640px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: #e0f2fe; border: 1px solid #bae6fd;
+      color: var(--accent-hover); font-size: 0.84rem; font-weight: 600; margin-bottom: 22px;
+    }
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #0ea5e9; }
+    .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.45rem); line-height: 1.1; font-weight: 900; margin-bottom: 20px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 1.06rem; color: var(--muted); margin-bottom: 32px; max-width: 540px; }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .stat-num { font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--text); }
+    .stat-label { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+
+    section { padding: 84px 0; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 42px; }
+    .section-tag { color: var(--accent); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 10px; display: block; }
+    .section-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.45rem); font-weight: 800; line-height: 1.15; }
+    .section-desc { color: var(--muted); max-width: 440px; font-size: 0.96rem; }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+    .service-card:hover { transform: translateY(-4px); border-color: var(--border-accent); box-shadow: var(--shadow); }
+    .service-icon { width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 18px; font-size: 1.25rem; }
+    .service-card h3 { font-size: 1.14rem; margin-bottom: 10px; }
+    .service-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 22px; }
+    .service-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); gap: 10px; }
+    .price { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.12rem; color: var(--accent); }
+
+    .calc-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 36px;
+      display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 36px; box-shadow: var(--shadow);
+    }
+    .calc-label { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; display: block; }
+    .class-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 28px; }
+    .class-btn {
+      padding: 13px 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border); color: var(--muted); font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;
+    }
+    .class-btn.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-hover); }
+    .calc-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .calc-option {
+      display: flex; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; font-size: 0.9rem; transition: all 0.2s; user-select: none;
+    }
+    .calc-option input { accent-color: var(--accent); width: 17px; height: 17px; cursor: pointer; }
+    .calc-option.checked { border-color: var(--accent); background: var(--accent-soft); }
+    .calc-summary { background: #f8fafc; border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+    .calc-total-label { color: var(--muted); font-size: 0.9rem; }
+    .calc-total-price { font-family: 'Montserrat', sans-serif; font-size: 2.3rem; font-weight: 900; color: var(--accent); margin: 6px 0 14px; }
+    .calc-list { list-style: none; margin-bottom: 22px; font-size: 0.9rem; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+    .calc-note { font-size: 0.8rem; color: #64748b; margin-top: 12px; }
+
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .step-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
+    .step-num { font-family: 'Montserrat', sans-serif; font-size: 2rem; font-weight: 900; color: rgba(14, 165, 233, 0.35); margin-bottom: 12px; }
+    .step-card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .step-card p { font-size: 0.88rem; color: var(--muted); }
+
+    .faq-list { display: grid; gap: 12px; max-width: 820px; }
+    details { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+    details[open] { border-color: var(--border-accent); }
+    summary { font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    summary::after { content: '+'; font-size: 1.3rem; color: var(--accent); font-weight: 400; }
+    details[open] summary::after { content: '−'; }
+    details p { margin-top: 12px; color: var(--muted); font-size: 0.93rem; }
+
+    .contact-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc; border-radius: 22px; padding: 42px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
+    }
+    .contact-card .section-tag { color: #38bdf8; }
+    .contact-info { display: grid; gap: 16px; margin-top: 22px; }
+    .contact-row { display: flex; flex-direction: column; gap: 2px; }
+    .contact-row span { font-size: 0.8rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-row strong, .contact-row a { font-size: 1.08rem; font-weight: 600; color: #fff; }
+    .contact-buttons { display: flex; flex-direction: column; gap: 12px; }
+    .contact-card .btn-outline { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); color: #fff; }
+    .contact-card .btn-outline:hover { background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 0.86rem; }
+    .footer-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 430px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 30px; position: relative; box-shadow: var(--shadow); }
+    .modal-close { position: absolute; top: 16px; right: 16px; background: transparent; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+    .modal h3 { font-size: 1.35rem; margin-bottom: 8px; }
+    .modal p { color: var(--muted); font-size: 0.9rem; margin-bottom: 20px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.83rem; color: var(--muted); margin-bottom: 6px; }
+    .field input { width: 100%; padding: 13px 14px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); font-size: 0.95rem; outline: none; }
+    .field input:focus { border-color: var(--accent); background: #fff; }
+
+    @media (max-width: 960px) {
+      nav { display: none; }
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-box { grid-template-columns: 1fr; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-card { grid-template-columns: 1fr; padding: 28px; }
+    }
+    @media (max-width: 600px) {
+      .header-phone { display: none; }
+      .hero { min-height: auto; padding: 110px 0 64px; background-position: center; }
+      .hero-stats { grid-template-columns: 1fr; gap: 14px; }
+      .services-grid, .steps-grid, .calc-options, .class-tabs { grid-template-columns: 1fr; }
+      .calc-box { padding: 22px; }
+      section { padding: 64px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-mark" id="brandMark">Х</span>
+        <span data-bind="name">Химчистка Мебели</span>
+      </a>
+      <nav>
+        <a href="#services">Услуги</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#process">Как работаем</a>
+        <a href="#faq">Вопросы</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+79061116694" class="header-phone" data-bind-phone>+7 (906) 111-66-94</a>
+        <button class="btn btn-primary btn-sm" onclick="openModal()">Заказать выезд</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          <span>Выездная химчистка и клининг · <span data-bind="city">Казань</span></span>
+        </div>
+        <h1>Идеальная чистота <span>мебели и квартиры</span> за 1 визит</h1>
+        <p>Удаляем сложные пятна, запахи, пылевых клещей и следы домашних животных. Безопасная гипоаллергенная химия — можно сразу для детей и питомцев.</p>
+        <div class="hero-cta">
+          <a href="#calculator" class="btn btn-primary">Рассчитать стоимость</a>
+          <a href="#" class="btn btn-outline" id="heroWhatsapp" target="_blank" rel="noopener">Написать в WhatsApp</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="stat-num">0 ₽</div>
+            <div class="stat-label">выезд по городу</div>
+          </div>
+          <div>
+            <div class="stat-num">100%</div>
+            <div class="stat-label">гипоаллергенные составы</div>
+          </div>
+          <div>
+            <div class="stat-num">Оплата</div>
+            <div class="stat-label">после приёмки результата</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Услуги и цены</span>
+          <h2>Что мы чистим и убираем</h2>
+        </div>
+        <p class="section-desc">Привозим профессиональное оборудование и сертифицированные средства. Оценка по фото в WhatsApp за 2 минуты.</p>
+      </div>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <section id="calculator" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Онлайн-расчёт</span>
+          <h2>Узнайте цену за 30 секунд</h2>
+        </div>
+        <p class="section-desc">Выберите степень загрязнения / объём и нужные услуги — получите ориентир и отправьте расчёт в WhatsApp.</p>
+      </div>
+
+      <div class="calc-box">
+        <div>
+          <span class="calc-label">1. Объём / сложность</span>
+          <div class="class-tabs" id="classTabs">
+            <button class="class-btn active" data-mult="1" data-label="Стандарт">Стандарт</button>
+            <button class="class-btn" data-mult="1.2" data-label="Сильные пятна / запахи">Сильные пятна</button>
+            <button class="class-btn" data-mult="1.35" data-label="Большой объём / дом">Большой объём</button>
+          </div>
+
+          <span class="calc-label">2. Выберите услуги</span>
+          <div class="calc-options" id="calcOptions"></div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <div class="calc-total-label">Ориентировочная стоимость</div>
+            <div class="calc-total-price" id="calcTotal">от 2 500 ₽</div>
+            <ul class="calc-list" id="calcList"></ul>
+          </div>
+          <div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="sendCalcToWhatsapp()">
+              Отправить расчёт в WhatsApp
+            </button>
+            <div class="calc-note">* Можно прислать фото в WhatsApp — назовём точную цену до выезда мастера.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Как это работает</span>
+          <h2>4 простых шага к чистоте</h2>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Оценка по фото</h3>
+          <p>Присылаете фото в WhatsApp — сразу называем точную цену без сюрпризов на месте.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Выезд вовремя</h3>
+          <p>Мастер приезжает в удобное для вас время со всем оборудованием и безопасной химией.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Глубокая чистка</h3>
+          <p>Выводим пятна, нейтрализуем запахи, промываем чистой водой до полной свежести ткани.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Приёмка и оплата</h3>
+          <p>Проверяете результат и только после этого оплачиваете работу удобным способом.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top: 20px;">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="section-tag">Частые вопросы</span>
+          <h2>Ответы на главные вопросы</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>Безопасны ли средства для детей и домашних животных?</summary>
+          <p>Да, мы используем сертифицированные гипоаллергенные составы и полностью вымываем их экстрактором — никакого едкого запаха химии не остаётся.</p>
+        </details>
+        <details>
+          <summary>Как долго сохнет диван или матрас после химчистки?</summary>
+          <p>Обычно 3–5 часов при комнатной температуре. По желанию привезём профессиональную сушку — мебель будет сухой сразу после чистки.</p>
+        </details>
+        <details>
+          <summary>Уходят ли застарелые пятна и запах животных?</summary>
+          <p>В 95% случаев удаляем полностью, включая сложные пятна от кофе, вина, фломастеров и запахи питомцев, используя специальные энзимные нейтрализаторы.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="container">
+      <div class="contact-card">
+        <div>
+          <span class="section-tag">Контакты</span>
+          <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem);">Закажите расчёт по фото за 2 минуты</h2>
+          <div class="contact-info">
+            <div class="contact-row">
+              <span>Телефон</span>
+              <a href="tel:+79061116694" data-bind-phone>+7 (906) 111-66-94</a>
+            </div>
+            <div class="contact-row">
+              <span>Город и график</span>
+              <strong><span data-bind="city">Казань</span> · <span data-bind="hours">Ежедневно с 08:00 до 21:00</span></strong>
+            </div>
+          </div>
+        </div>
+        <div class="contact-buttons">
+          <button class="btn btn-primary" onclick="openModal()">Оставить заявку на выезд</button>
+          <a href="#" class="btn btn-outline" id="contactWhatsapp" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a href="#" class="btn btn-outline" id="contactVk" target="_blank" rel="noopener" style="display: none;">Наша страница ВКонтакте</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>© <span id="year"></span> <span data-bind="name">Химчистка Мебели</span> · <span data-bind="city">Казань</span></div>
+      <div>Все права защищены</div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target === this) closeModal()">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <h3>Заказ выезда мастера</h3>
+      <p>Укажите, что нужно почистить или убрать — откроем готовое сообщение в WhatsApp.</p>
+      <form onsubmit="submitModal(event)">
+        <div class="field">
+          <label>Ваше имя</label>
+          <input type="text" id="leadName" placeholder="Анна" required />
+        </div>
+        <div class="field">
+          <label>Что нужно почистить / площадь</label>
+          <input type="text" id="leadItem" placeholder="Например, угловой диван или 2-комн. квартира" required />
+        </div>
+        <div class="field">
+          <label>Интересующая услуга</label>
+          <input type="text" id="leadService" placeholder="Химчистка / генеральная уборка" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px;">Перейти в WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STUDIO_CONFIG = {
+      name: 'Химчистка Мебели',
+      city: 'Казань',
+      phoneDisplay: '+7 (906) 111-66-94',
+      phoneDigits: '79061116694',
+      vkUrl: 'https://vk.link/him_cleaner116',
+      hours: 'Ежедневно с 08:00 до 21:00'
+    };
+
+    const SERVICES = [
+      {
+        id: 'sofa',
+        icon: '🛋️',
+        title: 'Химчистка дивана',
+        desc: 'Глубокая экстракторная чистка прямого или углового дивана, удаление пятен, разводов и запахов.',
+        price: 2500,
+        defaultChecked: true
+      },
+      {
+        id: 'mattress',
+        icon: '🛏️',
+        title: 'Химчистка матраса',
+        desc: 'Двусторонняя чистка от пятен, пыли и аллергенов с антибактериальной обработкой.',
+        price: 2000,
+        defaultChecked: false
+      },
+      {
+        id: 'carpet',
+        icon: '🧶',
+        title: 'Чистка ковров и ковролина',
+        desc: 'Освежаем ворс, убираем въевшуюся грязь, шерсть питомцев и неприятные запахи на дому.',
+        price: 1500,
+        defaultChecked: false
+      },
+      {
+        id: 'general',
+        icon: '✨',
+        title: 'Генеральная уборка',
+        desc: 'Комплексная уборка кухни, санузла и комнат: жир, налёт, пыль во всех труднодоступных местах.',
+        price: 4500,
+        defaultChecked: false
+      },
+      {
+        id: 'afterbuild',
+        icon: '🧹',
+        title: 'Уборка после ремонта',
+        desc: 'Удаление строительной пыли, следов краски, затирки и скотча со всех поверхностей.',
+        price: 6000,
+        defaultChecked: false
+      },
+      {
+        id: 'windows',
+        icon: '🪟',
+        title: 'Мойка окон и балконов',
+        desc: 'Кристальная чистота стёкол, рам, откосов и подоконников без единого развода.',
+        price: 1800,
+        defaultChecked: false
+      }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('name')) STUDIO_CONFIG.name = params.get('name');
+    if (params.get('city')) STUDIO_CONFIG.city = params.get('city');
+    if (params.get('phone')) {
+      STUDIO_CONFIG.phoneDisplay = params.get('phone');
+      const digits = params.get('phone').replace(/\D/g, '');
+      if (digits.length >= 10) {
+        STUDIO_CONFIG.phoneDigits = digits.startsWith('8') ? '7' + digits.slice(1) : digits;
+      }
+    }
+    if (params.has('vk')) STUDIO_CONFIG.vkUrl = params.get('vk') || '';
+
+    document.title = `${STUDIO_CONFIG.name} — Химчистка и клининг в г. ${STUDIO_CONFIG.city}`;
+    document.getElementById('brandMark').textContent = STUDIO_CONFIG.name.trim()[0].toUpperCase();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('[data-bind="name"]').forEach(el => el.textContent = STUDIO_CONFIG.name);
+    document.querySelectorAll('[data-bind="city"]').forEach(el => el.textContent = STUDIO_CONFIG.city);
+    document.querySelectorAll('[data-bind="hours"]').forEach(el => el.textContent = STUDIO_CONFIG.hours);
+    document.querySelectorAll('[data-bind-phone]').forEach(el => {
+      el.textContent = STUDIO_CONFIG.phoneDisplay;
+      el.href = `tel:+${STUDIO_CONFIG.phoneDigits}`;
+    });
+
+    const waBase = `https://wa.me/${STUDIO_CONFIG.phoneDigits}`;
+    document.getElementById('heroWhatsapp').href = `${waBase}?text=${encodeURIComponent('Здравствуйте! Хочу узнать стоимость химчистки / клининга и ближайшее свободное время.')}`;
+    document.getElementById('contactWhatsapp').href = `${waBase}?text=${encodeURIComponent('Здравствуйте! Хочу оценить стоимость по фото.')}`;
+    const vkEl = document.getElementById('contactVk');
+    if (STUDIO_CONFIG.vkUrl) {
+      vkEl.href = STUDIO_CONFIG.vkUrl;
+      vkEl.style.display = 'inline-flex';
+    }
+
+    const fmt = n => new Intl.NumberFormat('ru-RU').format(Math.round(n));
+    const servicesGrid = document.getElementById('servicesGrid');
+    SERVICES.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'service-card';
+      card.innerHTML = `
+        <div>
+          <div class="service-icon">${s.icon}</div>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+        </div>
+        <div class="service-footer">
+          <div class="price">от ${fmt(s.price)} ₽</div>
+          <button class="btn btn-outline btn-sm" onclick="openModal('${s.title}')">Выбрать</button>
+        </div>
+      `;
+      servicesGrid.appendChild(card);
+    });
+
+    let currentMult = 1;
+    let currentClassLabel = 'Стандарт';
+    const calcOptions = document.getElementById('calcOptions');
+
+    SERVICES.forEach(s => {
+      const label = document.createElement('label');
+      label.className = `calc-option${s.defaultChecked ? ' checked' : ''}`;
+      label.innerHTML = `<input type="checkbox" value="${s.id}" ${s.defaultChecked ? 'checked' : ''} /><span>${s.title}</span>`;
+      label.querySelector('input').addEventListener('change', (e) => {
+        label.classList.toggle('checked', e.target.checked);
+        updateCalc();
+      });
+      calcOptions.appendChild(label);
+    });
+
+    document.querySelectorAll('.class-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.class-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentMult = parseFloat(btn.dataset.mult);
+        currentClassLabel = btn.dataset.label;
+        updateCalc();
+      });
+    });
+
+    function getSelectedServices() {
+      const checkedIds = [...calcOptions.querySelectorAll('input:checked')].map(i => i.value);
+      return SERVICES.filter(s => checkedIds.includes(s.id));
+    }
+
+    function updateCalc() {
+      const selected = getSelectedServices();
+      const total = selected.reduce((sum, s) => sum + s.price * currentMult, 0);
+      document.getElementById('calcTotal').textContent = total > 0 ? `от ${fmt(total)} ₽` : 'Выберите услуги';
+      const list = document.getElementById('calcList');
+      list.innerHTML = selected.length
+        ? selected.map(s => `<li>• ${s.title} — от ${fmt(s.price * currentMult)} ₽</li>`).join('')
+        : '<li>Отметьте нужные пункты слева</li>';
+    }
+    updateCalc();
+
+    function sendCalcToWhatsapp() {
+      const selected = getSelectedServices();
+      const total = selected.reduce((sum, s) => sum + s.price * currentMult, 0);
+      const names = selected.length ? selected.map(s => s.title).join(', ') : 'Консультация';
+      const msg = `Здравствуйте! Расчёт с сайта ${STUDIO_CONFIG.name}:\nСложность/объём: ${currentClassLabel}\nУслуги: ${names}\nОриентировочно: от ${fmt(total)} ₽.\nПодскажите ближайшее свободное окно?`;
+      window.open(`${waBase}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openModal(serviceName = '') {
+      document.getElementById('leadService').value = serviceName;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    function submitModal(e) {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const item = document.getElementById('leadItem').value.trim();
+      const service = document.getElementById('leadService').value.trim() || 'Консультация';
+      const msg = `Здравствуйте! Меня зовут ${name}.\nОбъект: ${item}\nИнтересует: ${service}.\nПодскажите по стоимости и ближайшему выезду?`;
+      window.open(`${waBase}?text=${encodeURIComponent(msg)}`, '_blank');
+      closeModal();
+    }
+  </script>
+</body>
+</html>
