@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Химчистка Мебели — Химчистка и клининг в г. Казань</title>
-  <meta name="description" content="Выездная химчистка диванов, матрасов, ковров и профессиональный клининг квартир. Безопасная гипоаллергенная химия, выезд в день обращения." />
+  <title>Демо-сайт для химчистки и клининга</title>
+  <meta name="description" content="Готовый макет сайта с онлайн-калькулятором стоимости и заявкой в мессенджер." />
+  <meta property="og:title" content="Демо-сайт для химчистки и клининга" />
+  <meta property="og:description" content="Готовый макет сайта с онлайн-калькулятором стоимости и заявкой в мессенджер." />
+  <meta property="og:image" content="https://venerumee.github.io/cleaning/hero.jpg" />
+  <meta property="og:type" content="website" />
+  <script src="../clients.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
@@ -523,6 +528,17 @@
     ];
 
     const params = new URLSearchParams(window.location.search);
+    const preset = (window.DEMO_CLIENTS && params.get('c')) ? window.DEMO_CLIENTS[params.get('c')] : null;
+    if (preset) {
+      if (preset.name) STUDIO_CONFIG.name = preset.name;
+      if (preset.city) STUDIO_CONFIG.city = preset.city;
+      if (preset.phone) {
+        STUDIO_CONFIG.phoneDisplay = preset.phone;
+        const digits = preset.phone.replace(/\D/g, '');
+        if (digits.length >= 10) STUDIO_CONFIG.phoneDigits = digits.startsWith('8') ? '7' + digits.slice(1) : digits;
+      }
+      if (typeof preset.vk === 'string') STUDIO_CONFIG.vkUrl = preset.vk;
+    }
     if (params.get('name')) STUDIO_CONFIG.name = params.get('name');
     if (params.get('city')) STUDIO_CONFIG.city = params.get('city');
     if (params.get('phone')) {
